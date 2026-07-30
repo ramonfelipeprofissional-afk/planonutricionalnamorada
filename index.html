@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo — Recomposição Corporal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14181A;
+    --panel: #1B2124;
+    --panel-2: #20272A;
+    --border: #2B3336;
+    --text: #ECEEEE;
+    --muted: #8B949A;
+    --muted-2: #5E666B;
+    --amber: #F2A93B;
+    --amber-dim: #6b551f;
+    --sage: #6B9080;
+    --sage-dim: #33403a;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding: 0 0 80px 0;
+  }
+  .wrap{max-width: 980px; margin: 0 auto; padding: 0 20px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 32px 0;
+    background:
+      linear-gradient(180deg, rgba(242,169,59,0.05), rgba(242,169,59,0) 60%);
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .hero-sub{
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+  .readout-strip{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .readout{
+    background: var(--panel);
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .readout .val{
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .readout .val span{color: var(--amber); font-size: 13px; font-weight:500;}
+  .readout .lbl{
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted-2);
+    margin-top: 4px;
+  }
+  @media (max-width: 640px){
+    .readout-strip{grid-template-columns: repeat(2,1fr);}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding: 40px 0;}
+  .sec-head{
+    display:flex; align-items:baseline; gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .sec-num{font-family: var(--font-mono); color: var(--muted-2); font-size: 13px;}
+  .sec-title{font-family: var(--font-display); font-weight:600; font-size: 20px;}
+  .sec-note{color: var(--muted); font-size: 13px; margin-top: -8px; margin-bottom: 20px;}
+
+  /* ---------- TREINO ---------- */
+  .split-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .split-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .split-card.rest{
+    background: var(--sage-dim);
+    border-color: var(--sage);
+  }
+  .split-day{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .split-card.rest .split-day{color: var(--sage);}
+  .split-focus{font-size: 14.5px; font-weight: 500;}
+  .split-cardio{font-size: 12.5px; color: var(--muted); margin-top: 4px;}
+
+  /* ---------- TRACKER (signature) ---------- */
+  .tracker-board{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+  table.tracker{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+  table.tracker th{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: center;
+    padding: 14px 6px 10px 6px;
+  }
+  table.tracker th.row-label-col, table.tracker td.row-label{
+    text-align: left;
+    padding-left: 14px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  table.tracker th.day-rest, table.tracker td.day-rest{
+    background: rgba(107,144,128,0.08);
+  }
+  table.tracker td{
+    text-align: center;
+    padding: 10px 6px;
+    border-top: 1px solid var(--border);
+  }
+  .day-name{font-weight:600;}
+  .day-name.rest{color: var(--sage);}
+
+  .toggle{
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--panel-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+  }
+  .toggle:hover{border-color: var(--muted-2);}
+  .toggle svg{width:16px; height:16px; opacity:0; transition: opacity .12s ease;}
+  .toggle.checked{
+    background: var(--amber-dim);
+    border-color: var(--amber);
+  }
+  .toggle.checked svg{opacity:1; stroke: var(--amber);}
+  .toggle.checked.rest-toggle{
+    background: var(--sage-dim);
+    border-color: var(--sage);
+  }
+  .toggle.checked.rest-toggle svg{stroke: var(--sage);}
+  .toggle.disabled{
+    opacity: 0.25;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .tracker-footer{
+    display:flex; justify-content: space-between; align-items:center;
+    flex-wrap: wrap; gap: 12px;
+    margin-top: 18px;
+  }
+  .progress-wrap{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .progress-bar{
+    width: 160px; height: 6px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill{
+    height: 100%;
+    background: var(--amber);
+    width: 0%;
+    transition: width .25s ease;
+  }
+  .reset-btn{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .reset-btn:hover{border-color: #c0504d; color: #d97c79;}
+
+  /* ---------- CARDÁPIO ---------- */
+  .menu-tabs{
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .menu-tab{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .menu-tab:hover{border-color: var(--muted-2); color: var(--text);}
+  .menu-tab.active{
+    background: var(--amber-dim);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .menu-day-focus{
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+  .menu-day-focus b{color: var(--text);}
+  .meal-block{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .meal-name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--amber);
+  }
+  .meal-item{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 6px 0;
+    border-top: 1px dashed var(--border);
+  }
+  .meal-item:first-of-type{border-top: none;}
+  .meal-item .item-name{color: var(--text);}
+  .meal-item .item-qty{color: var(--muted); font-family: var(--font-mono); font-size: 12px; white-space: nowrap;}
+  .meal-macros{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted-2);
+    text-align: right;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .day-total-bar{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    background: var(--panel-2);
+    border: 1px solid var(--amber-dim);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .day-total-bar .label{
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .day-total-bar .vals span{color: var(--amber); font-weight:600;}
+
+  /* ---------- SUBSTITUIÇÕES ---------- */
+  .sub-group{ margin-bottom: 26px; }
+  .sub-group-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+  .sub-group-title span{
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted-2);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 8px;
+  }
+  .sub-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .sub-item{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sub-food{ font-size: 13.5px; color: var(--text); font-weight: 500; }
+  .sub-qty{ font-family: var(--font-mono); font-size: 12px; color: var(--amber); }
+  .sub-obs{ font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- SUPLEMENTOS ---------- */
+  .supp-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .supp-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .supp-name{font-family: var(--font-display); font-weight:600; font-size:15px; margin-bottom:8px;}
+  .supp-dose{font-family: var(--font-mono); color: var(--amber); font-size:13px; margin-bottom:6px;}
+  .supp-when{font-size:12.5px; color: var(--muted);}
+
+  /* ---------- FOOTER NOTE ---------- */
+  .footnote{
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .footnote b{color: var(--text);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Protocolo pessoal · Emagrecimento + Definição</div>
+    <h1>Recomposição corporal, com acompanhamento médico</h1>
+    <p class="hero-sub">Painel de acompanhamento do plano fechado: treino, dieta e cuidados — com déficit calórico moderado (sem empilhar em cima do efeito do medicamento) e proteína priorizada em cada refeição.</p>
+    <div class="readout-strip">
+      <div class="readout"><div class="val">2.135</div><div class="lbl">Kcal / dia</div></div>
+      <div class="readout"><div class="val">133<span>g</span></div><div class="lbl">Proteína</div></div>
+      <div class="readout"><div class="val">259<span>g</span></div><div class="lbl">Carboidrato</div></div>
+      <div class="readout"><div class="val">63<span>g</span></div><div class="lbl">Gordura</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Divisão de treino da semana</span>
+    </div>
+    <div class="split-grid" id="splitGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Calendário geral de acompanhamento</span>
+    </div>
+    <p class="sec-note">Marque os itens conforme cumpre no dia. Fica salvo automaticamente neste navegador.</p>
+    <div class="tracker-board">
+      <table class="tracker" id="trackerTable"></table>
+    </div>
+    <div class="tracker-footer">
+      <div class="progress-wrap">
+        <span id="progressLabel">0 / 28</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="reset-btn" id="resetBtn">Reiniciar semana</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Cardápio completo — 7 dias</span>
+    </div>
+    <p class="sec-note">O café da manhã varia entre 4 opções ao longo da semana; almoço e jantar variam a proteína e o carboidrato em cada dia.</p>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div id="menuContent"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Substituições equivalentes</span>
+    </div>
+    <p class="sec-note">Troque qualquer item dentro do mesmo grupo pela quantidade equivalente indicada — os macros ficam praticamente iguais.</p>
+
+    <div class="sub-group">
+      <div class="sub-group-title">Proteínas <span>referência: 100g de peito de frango grelhado ≈ 31g proteína</span></div>
+      <div class="sub-grid">
+        <div class="sub-item"><span class="sub-food">Peito de frango grelhado</span><span class="sub-qty">100 g</span><span class="sub-obs">Referência</span></div>
+        <div class="sub-item"><span class="sub-food">Filé de tilápia / peixe branco</span><span class="sub-qty">115–120 g</span><span class="sub-obs">Mais volume, menos gordura</span></div>
+        <div class="sub-item"><span class="sub-food">Patinho moído / bife magro</span><span class="sub-qty">95 g</span><span class="sub-obs">Mais denso em kcal</span></div>
+        <div class="sub-item"><span class="sub-food">Lombo suíno grelhado</span><span class="sub-qty">110–115 g</span><span class="sub-obs">Mais gorduroso, reduza o azeite do prato</span></div>
+        <div class="sub-item"><span class="sub-food">Peito de peru grelhado</span><span class="sub-qty">105 g</span><span class="sub-obs">Muito magro, ótimo pra variar</span></div>
+        <div class="sub-item"><span class="sub-food">Salmão grelhado</span><span class="sub-qty">120–125 g</span><span class="sub-obs">Mais calórico (ômega-3), reduza o azeite</span></div>
+        <div class="sub-item"><span class="sub-food">Ovos inteiros</span><span class="sub-qty">5 unidades</span><span class="sub-obs">Substituição eventual, não usar todo dia</span></div>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <div class="sub-group-title">Carboidratos <span>referência: 100g de arroz branco cozido ≈ 28g carboidrato</span></div>
+      <div class="sub-grid">
+        <div class="sub-item"><span class="sub-food">Arroz branco cozido</span><span class="sub-qty">100 g</span><span class="sub-obs">Referência</span></div>
+        <div class="sub-item"><span class="sub-food">Batata inglesa cozida</span><span class="sub-qty">160–165 g</span><span class="sub-obs">Sua opção preferida no lugar da batata doce</span></div>
+        <div class="sub-item"><span class="sub-food">Mandioca cozida</span><span class="sub-qty">90–95 g</span><span class="sub-obs">Mais densa em carbo que a batata</span></div>
+        <div class="sub-item"><span class="sub-food">Quinoa cozida</span><span class="sub-qty">130–135 g</span><span class="sub-obs">Traz mais proteína e fibra</span></div>
+        <div class="sub-item"><span class="sub-food">Macarrão cozido</span><span class="sub-qty">110–115 g</span><span class="sub-obs">Prefira al dente (menor índice glicêmico)</span></div>
+        <div class="sub-item"><span class="sub-food">Tapioca (goma hidratada)</span><span class="sub-qty">80–85 g</span><span class="sub-obs">Prática pra pré-treino fora de casa</span></div>
+        <div class="sub-item"><span class="sub-food">Cuscuz de milho cozido</span><span class="sub-qty">110–115 g</span><span class="sub-obs">Boa opção de café da manhã</span></div>
+        <div class="sub-item"><span class="sub-food">Aveia em flocos</span><span class="sub-qty">40–42 g</span><span class="sub-obs">Já usada no café da manhã padrão</span></div>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <div class="sub-group-title">Gorduras boas</div>
+      <div class="sub-grid">
+        <div class="sub-item"><span class="sub-food">Azeite de oliva extra virgem</span><span class="sub-qty">10 ml (1 col. sopa)</span><span class="sub-obs">Referência ≈ 10g de gordura</span></div>
+        <div class="sub-item"><span class="sub-food">Pasta de amendoim integral</span><span class="sub-qty">15 g (1 col. sopa)</span><span class="sub-obs">Sem açúcar adicionado</span></div>
+        <div class="sub-item"><span class="sub-food">Castanhas (Pará, amêndoa, nozes)</span><span class="sub-qty">30 g</span><span class="sub-obs">Boa fonte de ômega-3 e minerais</span></div>
+        <div class="sub-item"><span class="sub-food">Abacate</span><span class="sub-qty">60–65 g</span><span class="sub-obs">Ótimo pra quem gosta, mais fibra</span></div>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <div class="sub-group-title">Frutas <span>livre variação, ~90-100 kcal por porção</span></div>
+      <div class="sub-grid">
+        <div class="sub-item"><span class="sub-food">Banana</span><span class="sub-qty">1 unidade média</span></div>
+        <div class="sub-item"><span class="sub-food">Maçã</span><span class="sub-qty">1 unidade média</span></div>
+        <div class="sub-item"><span class="sub-food">Mamão papaia</span><span class="sub-qty">~150 g</span></div>
+        <div class="sub-item"><span class="sub-food">Morango</span><span class="sub-qty">~200 g</span></div>
+        <div class="sub-item"><span class="sub-food">Manga</span><span class="sub-qty">~100 g</span></div>
+        <div class="sub-item"><span class="sub-food">Abacaxi</span><span class="sub-qty">~130 g</span></div>
+      </div>
+    </div>
+
+    <div class="sub-group">
+      <div class="sub-group-title">Fontes de fibra <span>sem pão integral, conforme combinado</span></div>
+      <div class="sub-grid">
+        <div class="sub-item"><span class="sub-food">Aveia em flocos</span><span class="sub-qty">Café da manhã, todos os dias</span></div>
+        <div class="sub-item"><span class="sub-food">Feijão cozido</span><span class="sub-qty">Almoço, na maioria dos dias</span></div>
+        <div class="sub-item"><span class="sub-food">Legumes e salada de folhas</span><span class="sub-qty">Almoço e jantar, à vontade</span></div>
+        <div class="sub-item"><span class="sub-food">Frutas com casca</span><span class="sub-qty">Ao longo do dia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Cuidados do tratamento</span>
+    </div>
+    <div class="supp-grid">
+      <div class="supp-card">
+        <div class="supp-name">Ordem do prato</div>
+        <div class="supp-dose">Proteína primeiro</div>
+        <div class="supp-when">Come a proteína antes do carboidrato em cada refeição — ajuda a bater a meta quando a saciedade vem rápido</div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Carboidrato nunca isolado</div>
+        <div class="supp-dose">Sempre com proteína/fibra</div>
+        <div class="supp-when">Evita pico de glicose (pré-diabetes controlada)</div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Preparo mais leve</div>
+        <div class="supp-dose">Grelhado, assado ou cozido</div>
+        <div class="supp-when">Evitar frituras e gorduras pesadas (pioram náusea do GLP-1)</div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-name">Acompanhamento médico</div>
+        <div class="supp-dose">Regular</div>
+        <div class="supp-when">Endocrinologista pra ajuste de dose e monitoramento da pré-diabetes</div>
+      </div>
+    </div>
+    <p class="sec-note" style="margin-top:14px;">Sem dia de descanso total por escolha dela. Ficar de olho em: FC de repouso subindo, sono ruim, irritabilidade, dor que não passa em 48-72h, ciclo menstrual irregular ou performance caindo — qualquer um desses sinais pede reavaliação imediata do treino.</p>
+  </section>
+
+  <div class="footnote">
+    <b>Referência complementar:</b> a planilha entregue junto com este painel tem os mesmos dados calculados alimento por alimento, útil se você quiser editar quantidades e ver o recálculo automático das fórmulas.
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const DAYS = [
+    {key:'dom', label:'Dom', full:'Domingo', focus:'Fullbody + HIIT', cardio:'—', rest:false},
+    {key:'seg', label:'Seg', full:'Segunda', focus:'Inferiores + HIIT', cardio:'Fitdance', rest:false},
+    {key:'ter', label:'Ter', full:'Terça', focus:'Superiores + HIIT', cardio:'Bike', rest:false},
+    {key:'qua', label:'Qua', full:'Quarta', focus:'Inferiores + HIIT', cardio:'Fitdance', rest:false},
+    {key:'qui', label:'Qui', full:'Quinta', focus:'Superiores + HIIT', cardio:'Bike', rest:false},
+    {key:'sex', label:'Sex', full:'Sexta', focus:'Inferiores + HIIT', cardio:'Fitdance', rest:false},
+    {key:'sab', label:'Sáb', full:'Sábado', focus:'Superiores + HIIT', cardio:'Bike', rest:false},
+  ];
+
+  const ROWS = [
+    {key:'alimentacao', label:'Alimentação'},
+    {key:'cardio', label:'HIIT + Cardio extra'},
+    {key:'musculacao', label:'Musculação'},
+    {key:'hidratacao', label:'Hidratação'},
+  ];
+
+  // ---- Split cards (secao 01) ----
+  const splitGrid = document.getElementById('splitGrid');
+  DAYS.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'split-card' + (d.rest ? ' rest' : '');
+    card.innerHTML = `
+      <div class="split-day">${d.full}</div>
+      <div class="split-focus">${d.focus}</div>
+      ${d.rest ? '' : `<div class="split-cardio">${d.cardio}</div>`}
+    `;
+    splitGrid.appendChild(card);
+  });
+
+  // ---- Tracker table (secao 02) ----
+  const table = document.getElementById('trackerTable');
+  let thead = '<thead><tr><th class="row-label-col"></th>';
+  DAYS.forEach(d => {
+    thead += `<th class="${d.rest ? 'day-rest' : ''}"><span class="day-name ${d.rest?'rest':''}">${d.label}</span></th>`;
+  });
+  thead += '</tr></thead>';
+
+  let tbody = '<tbody>';
+  ROWS.forEach(row => {
+    tbody += `<tr><td class="row-label">${row.label}</td>`;
+    DAYS.forEach(d => {
+      const isRestConflict = d.rest && (row.key === 'cardio' || row.key === 'musculacao');
+      tbody += `<td class="${d.rest ? 'day-rest' : ''}">
+        <button class="toggle ${isRestConflict ? 'disabled' : ''}" data-day="${d.key}" data-row="${row.key}" ${isRestConflict ? 'title="Dia de descanso"' : ''}>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </td>`;
+    });
+    tbody += '</tr>';
+  });
+  tbody += '</tbody>';
+  table.innerHTML = thead + tbody;
+
+  // total de toggles que contam pro progresso (exclui os desabilitados)
+  const totalToggles = document.querySelectorAll('.toggle:not(.disabled)').length;
+
+  const STORAGE_KEY = 'weekly-tracker-v1-namorada';
+  let state = {};
+
+  function computeProgress(){
+    let checked = 0;
+    document.querySelectorAll('.toggle.checked:not(.disabled)').forEach(()=> checked++);
+    const pct = totalToggles ? Math.round((checked/totalToggles)*100) : 0;
+    document.getElementById('progressLabel').textContent = `${checked} / ${totalToggles}`;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function applyStateToDOM(){
+    document.querySelectorAll('.toggle').forEach(btn => {
+      const day = btn.dataset.day, row = btn.dataset.row;
+      const isChecked = !!(state[day] && state[day][row]);
+      btn.classList.toggle('checked', isChecked);
+      const dayObj = DAYS.find(d => d.key === day);
+      btn.classList.toggle('rest-toggle', !!(dayObj && dayObj.rest));
+    });
+    computeProgress();
+  }
+
+  async function loadState(){
+    try{
+      const result = await window.storage.get(STORAGE_KEY, false);
+      if (result && result.value){
+        state = JSON.parse(result.value);
+      }
+    }catch(e){
+      state = {};
+    }
+    applyStateToDOM();
+  }
+
+  async function saveState(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+    }catch(e){
+      console.error('Storage error:', e);
+    }
+  }
+
+  table.addEventListener('click', (e) => {
+    const btn = e.target.closest('.toggle');
+    if (!btn || btn.classList.contains('disabled')) return;
+    const day = btn.dataset.day, row = btn.dataset.row;
+    if (!state[day]) state[day] = {};
+    state[day][row] = !state[day][row];
+    applyStateToDOM();
+    saveState();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state = {};
+    applyStateToDOM();
+    saveState();
+  });
+
+  loadState();
+
+  // ---- Cardápio completo (secao 03) ----
+  const CARDAPIO = {"Domingo": {"focus": "Fullbody + HIIT", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Tortilha/wrap integral", "qty": "1 unid", "p": 5, "c": 24, "g": 3, "kcal": 140}, {"name": "Peito de frango grelhado", "qty": "70 g", "p": 21.7, "c": 0.0, "g": 2.5, "kcal": 115.0}, {"name": "Requeijão light", "qty": "50 g", "p": 4.0, "c": 3.0, "g": 6.0, "kcal": 80.0}, {"name": "Banana", "qty": "1 unid", "p": 1.1, "c": 23, "g": 0.3, "kcal": 89}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 1.0, "c": 3.0, "g": 0.0, "kcal": 16.0}], "total": {"p": 32.8, "c": 53.0, "g": 11.8, "kcal": 440.0}}, {"name": "R2 - Almoço", "items": [{"name": "Peito de frango grelhado", "qty": "83 g", "p": 25.7, "c": 0.0, "g": 3.0, "kcal": 137.0}, {"name": "Arroz branco cozido", "qty": "196 g", "p": 5.3, "c": 54.9, "g": 0.6, "kcal": 255.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.0, "c": 74.9, "g": 20.1, "kcal": 644.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Maçã", "qty": "1 unid", "p": 0.3, "c": 14, "g": 0.2, "kcal": 52}], "total": {"p": 23.7, "c": 49.6, "g": 9.1, "kcal": 365.0}}, {"name": "R4 - Jantar", "items": [{"name": "Patinho moído / bife magro", "qty": "96 g", "p": 30.7, "c": 0.0, "g": 4.8, "kcal": 165.0}, {"name": "Arroz branco cozido", "qty": "256 g", "p": 6.9, "c": 71.7, "g": 0.8, "kcal": 333.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "13 ml", "p": 0, "c": 0, "g": 13, "kcal": 117}], "total": {"p": 40.0, "c": 78.9, "g": 18.6, "kcal": 653.0}}], "total": {"p": 134.5, "c": 256.4, "g": 59.6, "kcal": 2102.0}}, "Segunda": {"focus": "Inferiores + HIIT + Fitdance", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Ovos inteiros", "qty": "2 unid", "p": 12.6, "c": 1.2, "g": 9.6, "kcal": 144}, {"name": "Whey protein concentrado", "qty": "15 g", "p": 12.0, "c": 1.5, "g": 0.8, "kcal": 60}, {"name": "Aveia em flocos", "qty": "40 g", "p": 5.2, "c": 26.8, "g": 2.8, "kcal": 156.0}, {"name": "Banana", "qty": "1 unid", "p": 1.1, "c": 23, "g": 0.3, "kcal": 89}], "total": {"p": 30.9, "c": 52.5, "g": 13.5, "kcal": 449.0}}, {"name": "R2 - Almoço", "items": [{"name": "Filé de tilápia grelhado", "qty": "99 g", "p": 25.7, "c": 0.0, "g": 3.0, "kcal": 127.0}, {"name": "Arroz branco cozido", "qty": "196 g", "p": 5.3, "c": 54.9, "g": 0.6, "kcal": 255.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.0, "c": 74.9, "g": 20.1, "kcal": 634.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Mamão papaia", "qty": "150 g", "p": 0.8, "c": 16.5, "g": 0.2, "kcal": 60.0}], "total": {"p": 24.2, "c": 52.1, "g": 9.1, "kcal": 373.0}}, {"name": "R4 - Jantar", "items": [{"name": "Lombo suíno grelhado", "qty": "134 g", "p": 36.2, "c": 0.0, "g": 9.4, "kcal": 232.0}, {"name": "Mandioca cozida", "qty": "239 g", "p": 1.4, "c": 71.7, "g": 0.7, "kcal": 299.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "10 ml", "p": 0, "c": 0, "g": 10, "kcal": 90}], "total": {"p": 40.0, "c": 78.9, "g": 20.1, "kcal": 659.0}}], "total": {"p": 133.1, "c": 258.4, "g": 62.8, "kcal": 2115.0}}, "Terça": {"focus": "Superiores + HIIT + Bike", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Iogurte natural (não grego)", "qty": "200 g", "p": 7.0, "c": 9.4, "g": 6.0, "kcal": 122.0}, {"name": "Granola", "qty": "45 g", "p": 4.5, "c": 28.4, "g": 6.8, "kcal": 194.0}, {"name": "Whey protein concentrado", "qty": "25 g", "p": 20.0, "c": 2.5, "g": 1.2, "kcal": 100}, {"name": "Morango", "qty": "100 g", "p": 0.8, "c": 8, "g": 0.3, "kcal": 32}], "total": {"p": 32.3, "c": 48.3, "g": 14.3, "kcal": 448.0}}, {"name": "R2 - Almoço", "items": [{"name": "Patinho moído / bife magro", "qty": "80 g", "p": 25.6, "c": 0.0, "g": 4.0, "kcal": 138.0}, {"name": "Arroz branco cozido", "qty": "196 g", "p": 5.3, "c": 54.9, "g": 0.6, "kcal": 255.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "13 ml", "p": 0, "c": 0, "g": 13, "kcal": 117}], "total": {"p": 37.9, "c": 74.9, "g": 18.1, "kcal": 618.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Morango", "qty": "200 g", "p": 1.6, "c": 16, "g": 0.6, "kcal": 64}], "total": {"p": 25.0, "c": 51.6, "g": 9.5, "kcal": 377.0}}, {"name": "R4 - Jantar", "items": [{"name": "Salmão grelhado", "qty": "123 g", "p": 30.8, "c": 0.0, "g": 16.0, "kcal": 256.0}, {"name": "Arroz branco cozido", "qty": "256 g", "p": 6.9, "c": 71.7, "g": 0.8, "kcal": 333.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "9 ml", "p": 0, "c": 0, "g": 9, "kcal": 81}], "total": {"p": 40.1, "c": 78.9, "g": 25.8, "kcal": 708.0}}], "total": {"p": 135.3, "c": 253.7, "g": 67.7, "kcal": 2151.0}}, "Quarta": {"focus": "Inferiores + HIIT + Fitdance", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Tapioca (goma hidratada)", "qty": "80 g", "p": 0.4, "c": 27.2, "g": 0.4, "kcal": 112.0}, {"name": "Peito de frango grelhado", "qty": "70 g", "p": 21.7, "c": 0.0, "g": 2.5, "kcal": 115.0}, {"name": "Requeijão light", "qty": "50 g", "p": 4.0, "c": 3.0, "g": 6.0, "kcal": 80.0}, {"name": "Banana", "qty": "1 unid", "p": 1.1, "c": 23, "g": 0.3, "kcal": 89}], "total": {"p": 27.2, "c": 53.2, "g": 9.2, "kcal": 396.0}}, {"name": "R2 - Almoço", "items": [{"name": "Peito de peru grelhado", "qty": "89 g", "p": 25.8, "c": 0.9, "g": 0.9, "kcal": 120.0}, {"name": "Arroz branco cozido", "qty": "193 g", "p": 5.2, "c": 54.0, "g": 0.6, "kcal": 251.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.0, "c": 74.9, "g": 18.0, "kcal": 623.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Maçã", "qty": "1 unid", "p": 0.3, "c": 14, "g": 0.2, "kcal": 52}], "total": {"p": 23.7, "c": 49.6, "g": 9.1, "kcal": 365.0}}, {"name": "R4 - Jantar", "items": [{"name": "Peito de frango grelhado", "qty": "73 g", "p": 22.6, "c": 0.0, "g": 2.6, "kcal": 120.0}, {"name": "Quinoa cozida", "qty": "342 g", "p": 15.0, "c": 71.8, "g": 6.5, "kcal": 410.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "13 ml", "p": 0, "c": 0, "g": 13, "kcal": 117}], "total": {"p": 40.0, "c": 79.0, "g": 22.1, "kcal": 685.0}}], "total": {"p": 128.9, "c": 256.7, "g": 58.4, "kcal": 2069.0}}, "Quinta": {"focus": "Superiores + HIIT + Bike", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Ovos inteiros", "qty": "2 unid", "p": 12.6, "c": 1.2, "g": 9.6, "kcal": 144}, {"name": "Whey protein concentrado", "qty": "15 g", "p": 12.0, "c": 1.5, "g": 0.8, "kcal": 60}, {"name": "Aveia em flocos", "qty": "40 g", "p": 5.2, "c": 26.8, "g": 2.8, "kcal": 156.0}, {"name": "Banana", "qty": "1 unid", "p": 1.1, "c": 23, "g": 0.3, "kcal": 89}], "total": {"p": 30.9, "c": 52.5, "g": 13.5, "kcal": 449.0}}, {"name": "R2 - Almoço", "items": [{"name": "Peito de frango grelhado", "qty": "72 g", "p": 22.3, "c": 0.0, "g": 2.6, "kcal": 119.0}, {"name": "Macarrão cozido", "qty": "276 g", "p": 13.8, "c": 69.0, "g": 2.8, "kcal": 362.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.1, "c": 75.0, "g": 21.4, "kcal": 657.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Mamão papaia", "qty": "150 g", "p": 0.8, "c": 16.5, "g": 0.2, "kcal": 60.0}], "total": {"p": 24.2, "c": 52.1, "g": 9.1, "kcal": 373.0}}, {"name": "R4 - Jantar", "items": [{"name": "Filé de tilápia grelhado", "qty": "118 g", "p": 30.7, "c": 0.0, "g": 3.5, "kcal": 151.0}, {"name": "Arroz branco cozido", "qty": "256 g", "p": 6.9, "c": 71.7, "g": 0.8, "kcal": 333.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "13 ml", "p": 0, "c": 0, "g": 13, "kcal": 117}], "total": {"p": 40.0, "c": 78.9, "g": 17.3, "kcal": 639.0}}], "total": {"p": 133.2, "c": 258.5, "g": 61.3, "kcal": 2118.0}}, "Sexta": {"focus": "Inferiores + HIIT + Fitdance", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Tortilha/wrap integral", "qty": "1 unid", "p": 5, "c": 24, "g": 3, "kcal": 140}, {"name": "Peito de frango grelhado", "qty": "70 g", "p": 21.7, "c": 0.0, "g": 2.5, "kcal": 115.0}, {"name": "Requeijão light", "qty": "50 g", "p": 4.0, "c": 3.0, "g": 6.0, "kcal": 80.0}, {"name": "Banana", "qty": "1 unid", "p": 1.1, "c": 23, "g": 0.3, "kcal": 89}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 1.0, "c": 3.0, "g": 0.0, "kcal": 16.0}], "total": {"p": 32.8, "c": 53.0, "g": 11.8, "kcal": 440.0}}, {"name": "R2 - Almoço", "items": [{"name": "Peito de frango grelhado", "qty": "83 g", "p": 25.7, "c": 0.0, "g": 3.0, "kcal": 137.0}, {"name": "Arroz branco cozido", "qty": "196 g", "p": 5.3, "c": 54.9, "g": 0.6, "kcal": 255.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.0, "c": 74.9, "g": 20.1, "kcal": 644.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Morango", "qty": "200 g", "p": 1.6, "c": 16, "g": 0.6, "kcal": 64}], "total": {"p": 25.0, "c": 51.6, "g": 9.5, "kcal": 377.0}}, {"name": "R4 - Jantar", "items": [{"name": "Lombo suíno grelhado", "qty": "134 g", "p": 36.2, "c": 0.0, "g": 9.4, "kcal": 232.0}, {"name": "Mandioca cozida", "qty": "239 g", "p": 1.4, "c": 71.7, "g": 0.7, "kcal": 299.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "10 ml", "p": 0, "c": 0, "g": 10, "kcal": 90}], "total": {"p": 40.0, "c": 78.9, "g": 20.1, "kcal": 659.0}}], "total": {"p": 135.8, "c": 258.4, "g": 61.5, "kcal": 2120.0}}, "Sábado": {"focus": "Superiores + HIIT + Bike", "meals": [{"name": "R1 - Café da manhã", "items": [{"name": "Iogurte natural (não grego)", "qty": "200 g", "p": 7.0, "c": 9.4, "g": 6.0, "kcal": 122.0}, {"name": "Granola", "qty": "45 g", "p": 4.5, "c": 28.4, "g": 6.8, "kcal": 194.0}, {"name": "Whey protein concentrado", "qty": "25 g", "p": 20.0, "c": 2.5, "g": 1.2, "kcal": 100}, {"name": "Mamão papaia", "qty": "150 g", "p": 0.8, "c": 16.5, "g": 0.2, "kcal": 60.0}], "total": {"p": 32.3, "c": 56.8, "g": 14.2, "kcal": 476.0}}, {"name": "R2 - Almoço", "items": [{"name": "Peito de frango grelhado", "qty": "83 g", "p": 25.7, "c": 0.0, "g": 3.0, "kcal": 137.0}, {"name": "Arroz branco cozido", "qty": "196 g", "p": 5.3, "c": 54.9, "g": 0.6, "kcal": 255.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2, "c": 6, "g": 0, "kcal": 32}, {"name": "Feijão cozido", "qty": "100 g", "p": 5.0, "c": 14.0, "g": 0.5, "kcal": 76.0}, {"name": "Azeite de oliva extra virgem", "qty": "16 ml", "p": 0, "c": 0, "g": 16, "kcal": 144}], "total": {"p": 38.0, "c": 74.9, "g": 20.1, "kcal": 644.0}}, {"name": "R3 - Pré-treino/lanche", "items": [{"name": "Whey protein concentrado", "qty": "20 g", "p": 16.0, "c": 2.0, "g": 1.0, "kcal": 80}, {"name": "Batata inglesa cozida", "qty": "180 g", "p": 3.6, "c": 30.6, "g": 0.2, "kcal": 139.0}, {"name": "Pasta de amendoim", "qty": "15 g", "p": 3.8, "c": 3, "g": 7.7, "kcal": 94}, {"name": "Maçã", "qty": "1 unid", "p": 0.3, "c": 14, "g": 0.2, "kcal": 52}], "total": {"p": 23.7, "c": 49.6, "g": 9.1, "kcal": 365.0}}, {"name": "R4 - Jantar", "items": [{"name": "Salmão grelhado", "qty": "123 g", "p": 30.8, "c": 0.0, "g": 16.0, "kcal": 256.0}, {"name": "Arroz branco cozido", "qty": "256 g", "p": 6.9, "c": 71.7, "g": 0.8, "kcal": 333.0}, {"name": "Salada de folhas + legumes à vontade", "qty": "à vontade", "p": 2.4, "c": 7.2, "g": 0.0, "kcal": 38.0}, {"name": "Azeite de oliva extra virgem", "qty": "9 ml", "p": 0, "c": 0, "g": 9, "kcal": 81}], "total": {"p": 40.1, "c": 78.9, "g": 25.8, "kcal": 708.0}}], "total": {"p": 134.1, "c": 260.2, "g": 69.2, "kcal": 2193.0}}};
+  const menuTabs = document.getElementById('menuTabs');
+  const menuContent = document.getElementById('menuContent');
+  const dayOrder = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+  dayOrder.forEach((dayName, idx) => {
+    const tab = document.createElement('button');
+    tab.className = 'menu-tab' + (idx === 0 ? ' active' : '');
+    tab.textContent = dayName;
+    tab.dataset.day = dayName;
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderMenuDay(dayName);
+    });
+    menuTabs.appendChild(tab);
+  });
+
+  function renderMenuDay(dayName){
+    const d = CARDAPIO[dayName];
+    if (!d) return;
+    let html = `<div class="menu-day-focus">${dayName} — <b>${d.focus}</b></div>`;
+    d.meals.forEach(meal => {
+      html += `<div class="meal-block"><div class="meal-name">${meal.name}</div>`;
+      meal.items.forEach(item => {
+        html += `<div class="meal-item">
+          <span class="item-name">${item.name}</span>
+          <span class="item-qty">${item.qty}</span>
+        </div>`;
+      });
+      html += `<div class="meal-macros">P ${meal.total.p}g · C ${meal.total.c}g · G ${meal.total.g}g · ${meal.total.kcal} kcal</div>`;
+      html += `</div>`;
+    });
+    html += `<div class="day-total-bar">
+      <span class="label">Total do dia</span>
+      <span class="vals">P <span>${d.total.p}g</span> &nbsp; C <span>${d.total.c}g</span> &nbsp; G <span>${d.total.g}g</span> &nbsp; Kcal <span>${d.total.kcal}</span></span>
+    </div>`;
+    menuContent.innerHTML = html;
+  }
+
+  renderMenuDay('Domingo');
+})();
+</script>
+
+</body>
+</html>
